@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porra Mundial 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════════════════════════════ NAV ══════════════════════════════════════ -->
+  <nav class="nav" id="main-nav">
+    <div class="nav-brand">
+      <span class="nav-logo">⚽</span>
+      <span class="nav-title">POOL 2026</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" data-screen="home"    data-i18n="nav_home">INICIO</button>
+      <button class="nav-btn"        data-screen="create"  data-i18n="nav_bet">APUESTA</button>
+      <button class="nav-btn"        data-screen="search"  data-i18n="nav_mybet">MI APUESTA</button>
+      <button class="nav-btn"        data-screen="ranking" data-i18n="nav_ranking">RANKING</button>
+      <button class="nav-btn"        data-screen="world"   data-i18n="nav_world">EL MUNDIAL</button>
+      <button class="nav-btn"        data-screen="rules"   data-i18n="nav_rules">REGLAS</button>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="es">ES</button>
+      <button class="lang-btn"        data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════ HOME ══════════════════════════════════════ -->
+  <div class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-badge" data-i18n="home_badge">FIFA WORLD CUP 2026</div>
+      <h1 class="hero-title" data-i18n="home_title">PORRA<br/>2026</h1>
+      <p class="hero-subtitle" data-i18n="home_subtitle">Elige tus equipos. Supera a tus rivales. La gloria te espera.</p>
+      <button class="btn-primary btn-large" id="btn-start" data-i18n="home_start">CREAR APUESTA</button>
+    </div>
+    <div class="rules-section">
+      <h2 class="section-title" data-i18n="home_how">CÓMO JUGAR</h2>
+      <div class="rules-grid">
+        <div class="rule-card"><div class="rule-num">01</div><p class="rule-text" data-i18n="rule_1">Elige selecciones con un valor total de exactamente <span class="accent">70 puntos</span></p></div>
+        <div class="rule-card"><div class="rule-num">02</div><p class="rule-text" data-i18n="rule_2">Cada equipo vale entre <span class="accent">1 y 22 puntos</span> según el ranking FIFA</p></div>
+        <div class="rule-card"><div class="rule-num">03</div><p class="rule-text" data-i18n="rule_3">Tu puntuación crece conforme tus equipos <span class="accent">avanzan</span> en el torneo</p></div>
+        <div class="rule-card"><div class="rule-num">04</div><p class="rule-text" data-i18n="rule_4">Guarda tu apuesta con un <span class="accent">alias</span> único — sin cuentas</p></div>
+      </div>
+    </div>
+    <div class="home-actions">
+      <button class="btn-primary"   id="btn-home-create"  data-i18n="btn_create">CREAR APUESTA</button>
+      <button class="btn-secondary" id="btn-home-ranking" data-i18n="btn_ranking">VER RANKING</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CREATE BET ══════════════════════════════════════ -->
+  <div class="screen" id="screen-create">
+    <div class="screen-header">
+      <h2 class="screen-title" data-i18n="create_title">CREAR APUESTA</h2>
+      <p class="screen-subtitle" data-i18n="create_subtitle">Selecciona equipos hasta sumar exactamente 70 puntos</p>
+    </div>
+    <div class="points-tracker" id="points-tracker">
+      <div class="points-info">
+        <div class="points-item">
+          <span class="points-label" data-i18n="label_selected">ELEGIDOS</span>
+          <span class="points-value" id="points-selected">0</span>
+        </div>
+        <div class="points-divider">/</div>
+        <div class="points-item">
+          <span class="points-label" data-i18n="label_target">OBJETIVO</span>
+          <span class="points-value accent">70</span>
+        </div>
+        <div class="points-item remaining">
+          <span class="points-label" data-i18n="label_remaining">RESTANTES</span>
+          <span class="points-value" id="points-remaining">70</span>
+        </div>
+      </div>
+      <div class="points-bar-wrap"><div class="points-bar" id="points-bar"></div></div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all"  data-i18n="filter_all">TODOS</button>
+      <button class="filter-btn"        data-filter="22">22</button>
+      <button class="filter-btn"        data-filter="high">15+</button>
+      <button class="filter-btn"        data-filter="mid">7-14</button>
+      <button class="filter-btn"        data-filter="low"  data-i18n="filter_low">BAJOS</button>
+    </div>
+    <div class="teams-grid" id="teams-grid">
+      <div class="loading-state"><div class="loading-spinner"></div><p data-i18n="loading">Cargando...</p></div>
+    </div>
+    <div class="save-panel" id="save-panel">
+      <div class="save-panel-inner">
+        <h3 class="save-title" data-i18n="save_title">GUARDAR APUESTA</h3>
+        <div class="save-form">
+          <div class="form-group">
+            <label class="form-label" for="input-alias" data-i18n="label_alias">TU ALIAS</label>
+            <input type="text" id="input-alias" class="form-input"
+              data-i18n-placeholder="ph_alias" placeholder="ej. pelefan"
+              maxlength="24" autocomplete="off" />
+            <span class="form-hint" data-i18n="alias_hint">Solo letras, números, _ y - (mín. 3)</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="input-name" data-i18n="label_name">TU NOMBRE</label>
+            <input type="text" id="input-name" class="form-input"
+              data-i18n-placeholder="ph_name" placeholder="ej. Pedro García"
+              maxlength="40" autocomplete="off" />
+          </div>
+          <div id="save-error" class="form-error hidden"></div>
+          <button class="btn-primary btn-full" id="btn-save-bet" disabled data-i18n="btn_save">GUARDAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ SEARCH / MY BET ══════════════════════════════════════ -->
+  <div class="screen" id="screen-search">
+    <div class="screen-header">
+      <h2 class="screen-title" data-i18n="search_title">ENCONTRAR APUESTA</h2>
+      <p class="screen-subtitle" data-i18n="search_subtitle">Introduce tu alias para ver tu selección</p>
+    </div>
+    <div class="search-box">
+      <div class="form-group">
+        <label class="form-label" for="search-alias" data-i18n="label_alias_s">TU ALIAS</label>
+        <div class="search-row">
+          <input type="text" id="search-alias" class="form-input"
+            data-i18n-placeholder="ph_alias" placeholder="ej. pelefan"
+            maxlength="24" autocomplete="off" />
+          <button class="btn-primary" id="btn-search" data-i18n="btn_search">BUSCAR</button>
+        </div>
+        <div id="search-error" class="form-error hidden"></div>
+      </div>
+    </div>
+    <div class="bet-result hidden" id="bet-result">
+      <div class="bet-card">
+        <div class="bet-card-header">
+          <div class="bet-identity">
+            <span class="bet-alias"  id="result-alias"></span>
+            <span class="bet-name"   id="result-name"></span>
+          </div>
+          <div class="bet-rank-badge" id="result-rank-badge">
+            <span class="rank-label" data-i18n="label_rank">POSICIÓN</span>
+            <span class="rank-value" id="result-rank"></span>
+          </div>
+        </div>
+        <div class="bet-score-row">
+          <div class="score-item">
+            <span class="score-label" data-i18n="label_score">PUNTOS</span>
+            <span class="score-value" id="result-score">0</span>
+          </div>
+          <div class="score-item">
+            <span class="score-label" data-i18n="label_teams">EQUIPOS</span>
+            <span class="score-value" id="result-team-count">0</span>
+          </div>
+          <div class="score-item">
+            <span class="score-label" data-i18n="label_value">VALOR</span>
+            <span class="score-value accent">70</span>
+          </div>
+        </div>
+        <div class="bet-teams-list" id="result-teams"></div>
+        <div class="bet-meta"        id="result-meta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ RANKING ══════════════════════════════════════ -->
+  <div class="screen" id="screen-ranking">
+    <div class="screen-header">
+      <h2 class="screen-title" data-i18n="ranking_title">RANKING</h2>
+      <p class="screen-subtitle" data-i18n="ranking_subtitle">Clasificación en vivo — se actualiza con el torneo</p>
+    </div>
+    <div class="ranking-container" id="ranking-container">
+      <div class="loading-state"><div class="loading-spinner"></div><p data-i18n="loading">Cargando...</p></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ EL MUNDIAL ══════════════════════════════════════ -->
+  <div class="screen" id="screen-world">
+    <div class="screen-header">
+      <h2 class="screen-title" data-i18n="world_title">EL MUNDIAL</h2>
+      <div class="sync-bar" id="sync-bar">
+        <span class="sync-status-dot" id="sync-dot"></span>
+        <span class="sync-status-text" id="sync-text">—</span>
+        <button class="sync-refresh-btn" id="btn-sync-refresh" title="Actualizar ahora">↻</button>
+      </div>
+    </div>
+    <!-- Sub-tab bar -->
+    <div class="sub-tabs">
+      <button class="sub-tab active" data-subtab="matches"  data-i18n="world_matches">PARTIDOS</button>
+      <button class="sub-tab"        data-subtab="groups"   data-i18n="world_groups">GRUPOS</button>
+      <button class="sub-tab"        data-subtab="knockout" data-i18n="world_knockout">ELIMINATORIAS</button>
+    </div>
+    <!-- Sub-tab content -->
+    <div class="subtab-content active" id="subtab-matches">
+      <div id="matches-container">
+        <div class="loading-state"><div class="loading-spinner"></div><p data-i18n="loading">Cargando...</p></div>
+      </div>
+    </div>
+    <div class="subtab-content" id="subtab-groups">
+      <div id="groups-container">
+        <div class="loading-state"><div class="loading-spinner"></div><p data-i18n="loading">Cargando...</p></div>
+      </div>
+    </div>
+    <div class="subtab-content" id="subtab-knockout">
+      <div id="knockout-container">
+        <div class="loading-state"><div class="loading-spinner"></div><p data-i18n="loading">Cargando...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ REGLAS ══════════════════════════════════════ -->
+  <div class="screen" id="screen-rules">
+    <div class="screen-header">
+      <h2 class="screen-title" data-i18n="rules_title">REGLAS DE LA PORRA</h2>
+      <p class="screen-subtitle" data-i18n="rules_subtitle">Todo lo que necesitas saber para jugar</p>
+    </div>
+    <div id="rules-content"></div>
+  </div>
+
+</div><!-- /#app -->
+
+<!-- ══════════════════════════════════════ MODAL ══════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="modal-success">
+  <div class="modal">
+    <div class="modal-icon">🏆</div>
+    <h3 class="modal-title" data-i18n="modal_saved">¡APUESTA GUARDADA!</h3>
+    <p class="modal-text"   data-i18n="modal_text">Tu apuesta ha sido guardada con el alias</p>
+    <div class="modal-alias" id="modal-alias-display"></div>
+    <p class="modal-hint"   data-i18n="modal_hint">Usa este alias para encontrar tu apuesta más tarde.</p>
+    <div class="modal-actions">
+      <button class="btn-primary"   id="modal-view-bet"     data-i18n="modal_view">VER MI APUESTA</button>
+      <button class="btn-secondary" id="modal-view-ranking" data-i18n="modal_rank">VER RANKING</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="js/state.js"></script>
+<script src="js/components.js"></script>
+<script src="js/screens/home.js"></script>
+<script src="js/screens/create.js"></script>
+<script src="js/screens/search.js"></script>
+<script src="js/screens/ranking.js"></script>
+<script src="js/screens/world.js"></script>
+<script src="js/screens/rules.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
